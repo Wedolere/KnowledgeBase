@@ -1,0 +1,49 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.temp
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and dumps
+*.log
+logs/
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+
+# Business project dependency/build outputs
+node_modules/
+dist/
+build/
+target/
+out/
+.cache/
+.turbo/
+.next/
+.nuxt/
+coverage/
+
+# Archives and binaries
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.exe
+*.dll
+*.so
+*.dylib
+
