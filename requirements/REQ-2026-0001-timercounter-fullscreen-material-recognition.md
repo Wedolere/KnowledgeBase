@@ -33,25 +33,28 @@
 - 2026-07-06: Created. 用户提出缺少全屏素材并要求结合本地知识库架构继续完成准确可用的替身计时器。
 - 2026-07-06: repo-observed. 在业务仓库观察到全屏样本 `左边3颗_右边1颗(四豆模式).png`，并将其作为首个全屏 ROI 自动化验收来源。
 - 2026-07-06: repo-observed. 新增全屏 RGB 测试夹具、全屏 ROI 回归测试和亮暗中间态拒判逻辑；全量 Android 验证通过。
+- 2026-07-06: repo-observed. 新增 `全屏素材标注.tsv`，将全屏素材验收从硬编码单测改为素材目录标注驱动；全量 Android 验证通过。
 
 ## Related Records
 
 - Bugs: unlinked
 - Changes: unlinked
 - Decisions: unlinked
-- Git Traces: TRACE-2026-0001
+- Git Traces: TRACE-2026-0001, TRACE-2026-0002
 
 ## Git Trace
 
 - Repository: `D:\AIProject\timercounter`
 - Branch: `main`
-- Commit: `7cad5fc`
+- Commit: `7cad5fc`, `81b82b6`
 - PR / Issue: none
 
 ## Validation Evidence
 
 - Command: `$env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
-- Result: Passed on 2026-07-06. `testDebugUnitTest` 36 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
+- Result: Passed on 2026-07-06 for commit `7cad5fc`. `testDebugUnitTest` 36 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
+- Command: `$env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
+- Result: Passed on 2026-07-06 for commit `81b82b6`. `testDebugUnitTest` 37 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
 
 ## Open Questions
 
