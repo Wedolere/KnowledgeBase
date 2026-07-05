@@ -1,0 +1,59 @@
+# REQ-2026-0001 - timercounter 全屏素材驱动的替身计时器可用性改造
+
+## Metadata
+
+- Status: draft
+- Project: timercounter
+- Created: 2026-07-06
+- Updated: 2026-07-06
+- Source: user-stated
+
+## Current Understanding
+
+用户指出 `D:\AIProject\timercounter\materials\naruto_substitution\奥义点素材` 缺少全屏素材，导致应用在真实游戏画面中识别奥义点数量偏差较大。当前目标是用全屏决斗场素材补齐验收基线，并继续改造识别算法，最终形成准确可用的本地替身计时器。
+
+本轮已观察到一张全屏样本：`左边3颗_右边1颗(四豆模式).png`，尺寸为 1243×568，标签为左侧 `3/4`、右侧 `1/4`。
+
+## Acceptance Criteria
+
+- 全屏决斗场素材应纳入自动化验收，不只依赖裁剪后的小 ROI 素材。
+- 同一张全屏素材在原始分辨率和低功耗缩放分辨率下，使用紧贴槽位的 ROI 应精确识别左右奥义点数量。
+- 明显包含血条、背景或文字的过宽 ROI 不应被强行猜测为有效点数，应返回不可读以阻止错误校准或误触发。
+- 既有裁剪素材、颜色调色板、4/6 槽容量选择和下降触发逻辑不能回退。
+- PRD、算法归档、素材来源说明和 Git trace 应记录全屏素材验收策略与验证结果。
+
+## Non-Goals
+
+- 本轮不声明真实设备 95% 准确率已经达成；该结论仍需要双方视角、4/6槽、带标签录像验证。
+- 不读取游戏进程、内存、网络或使用无障碍服务。
+- 不把业务源码、素材或构建产物复制到 `D:\KnowledgeBase`。
+
+## Timeline
+
+- 2026-07-06: Created. 用户提出缺少全屏素材并要求结合本地知识库架构继续完成准确可用的替身计时器。
+- 2026-07-06: repo-observed. 在业务仓库观察到全屏样本 `左边3颗_右边1颗(四豆模式).png`，并将其作为首个全屏 ROI 自动化验收来源。
+- 2026-07-06: repo-observed. 新增全屏 RGB 测试夹具、全屏 ROI 回归测试和亮暗中间态拒判逻辑；全量 Android 验证通过。
+
+## Related Records
+
+- Bugs: unlinked
+- Changes: unlinked
+- Decisions: unlinked
+- Git Traces: TRACE-2026-0001
+
+## Git Trace
+
+- Repository: `D:\AIProject\timercounter`
+- Branch: `main`
+- Commit: `7cad5fc`
+- PR / Issue: none
+
+## Validation Evidence
+
+- Command: `$env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
+- Result: Passed on 2026-07-06. `testDebugUnitTest` 36 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
+
+## Open Questions
+
+- 仍需要用户补充更多全屏素材或录像：左右视角、4槽/6槽、点数减少前后、不同特效颜色和不同机型缩放比例。
+- 是否需要在校准界面增加“过宽/偏移风险”的明确中文提示或保存前原因展示，待后续真机体验确认。
