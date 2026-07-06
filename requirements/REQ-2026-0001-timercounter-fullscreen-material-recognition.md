@@ -12,7 +12,7 @@
 
 用户指出 `D:\AIProject\timercounter\materials\naruto_substitution\奥义点素材` 缺少全屏素材，导致应用在真实游戏画面中识别奥义点数量偏差较大。当前目标是用全屏决斗场素材补齐验收基线，并继续改造识别算法，最终形成准确可用的本地替身计时器。
 
-本轮已观察到一张全屏样本：`左边3颗_右边1颗(四豆模式).png`，尺寸为 1243×568，标签为左侧 `3/4`、右侧 `1/4`。
+本轮已纳入两张全屏样本：`左边3颗_右边1颗(四豆模式).png`，尺寸为 1243×568；`全屏_左边3颗_右边1颗_1920x880.png`，尺寸为 1920×880。两张样本标签均为左侧 `3/4`、右侧 `1/4`。
 
 ## Acceptance Criteria
 
@@ -38,19 +38,20 @@
 - 2026-07-06: repo-observed. 新增全屏奥义点 ROI 候选检测脚本，可输出候选 TSV 和预览图，并叠加现有标注辅助人工校验。
 - 2026-07-06: repo-observed. ROI 候选工具新增组件 TSV 诊断；当前样本显示右侧空豆没有形成候选组件，后续需继续优化空豆召回或序列评分。
 - 2026-07-06: repo-observed. ROI 候选工具新增标注诊断 TSV 和可选固定槽位序列搜索；当前样本进一步确认右侧有效 ROI 只有最后一颗亮豆颜色证据强，前三个空豆证据为 0，候选工具仍只能辅助人工标注。
+- 2026-07-06: repo-observed. 从本地 MP4 抽取并标注第二张 1920×880 全屏样本；全屏低功耗测试改为与运行时一致的720/960自适应采集分辨率，完整 Android 验证通过。
 
 ## Related Records
 
 - Bugs: unlinked
 - Changes: unlinked
 - Decisions: unlinked
-- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005, TRACE-2026-0006
+- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005, TRACE-2026-0006, TRACE-2026-0007
 
 ## Git Trace
 
 - Repository: `D:\AIProject\timercounter`
 - Branch: `main`
-- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`, `e007b69`
+- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`, `e007b69`, `9e8a703`
 - PR / Issue: none
 
 ## Validation Evidence
@@ -67,6 +68,8 @@
 - Result: Passed on 2026-07-06 for commit `a503cc5`. RGB fixture check unchanged; ROI helper produced candidates, components TSV, and preview; `testDebugUnitTest` 37 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
 - Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检测全屏奥义点候选.ps1 -MaxCandidates 20; Import-Csv -LiteralPath "build\fullscreen-roi-candidates\左边3颗_右边1颗(四豆模式).manifest-diagnostics.tsv" -Delimiter "`t"; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
 - Result: Passed on 2026-07-06 for commit `e007b69`. ROI helper produced candidates, components TSV, manifest diagnostics TSV, and preview in about 25s; manifest diagnostics showed left slot evidence about `0.673/0.801/0.796/0.785`, right valid ROI evidence `0/0/0/0.791`; RGB fixture check unchanged; `testDebugUnitTest`, `assembleDebug`, and `lintDebug` successful.
+- Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检测全屏奥义点候选.ps1 -ImagePath 'materials\naruto_substitution\奥义点素材\全屏_左边3颗_右边1颗_1920x880.png' -MaxCandidates 20; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
+- Result: Passed on 2026-07-06 for commit `9e8a703`. RGB fixtures unchanged; 1920×880 sample ROI helper produced candidates, components TSV, manifest diagnostics TSV, and preview; manifest diagnostics showed left evidence about `0.592/0.676/0.749/0`, right evidence `0/0/0/0.68`; `testDebugUnitTest`, `assembleDebug`, and `lintDebug` successful.
 
 ## Open Questions
 
