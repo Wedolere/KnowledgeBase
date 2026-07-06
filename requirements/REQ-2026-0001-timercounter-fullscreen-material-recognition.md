@@ -18,6 +18,7 @@
 
 - 全屏决斗场素材应纳入自动化验收，不只依赖裁剪后的小 ROI 素材。
 - 同一张全屏素材在原始分辨率和低功耗缩放分辨率下，使用紧贴槽位的 ROI 应精确识别左右奥义点数量。
+- 全屏有效样本应覆盖运行时低功耗采集下的轻微外扩、偏暗、低对比和小噪声，避免只在精确静态截图坐标上通过。
 - 明显包含血条、背景或文字的过宽 ROI 不应被强行猜测为有效点数，应返回不可读以阻止错误校准或误触发。
 - 既有裁剪素材、颜色调色板、4/6 槽容量选择和下降触发逻辑不能回退。
 - PRD、算法归档、素材来源说明和 Git trace 应记录全屏素材验收策略与验证结果。
@@ -39,19 +40,20 @@
 - 2026-07-06: repo-observed. ROI 候选工具新增组件 TSV 诊断；当前样本显示右侧空豆没有形成候选组件，后续需继续优化空豆召回或序列评分。
 - 2026-07-06: repo-observed. ROI 候选工具新增标注诊断 TSV 和可选固定槽位序列搜索；当前样本进一步确认右侧有效 ROI 只有最后一颗亮豆颜色证据强，前三个空豆证据为 0，候选工具仍只能辅助人工标注。
 - 2026-07-06: repo-observed. 从本地 MP4 抽取并标注第二张 1920×880 全屏样本；全屏低功耗测试改为与运行时一致的720/960自适应采集分辨率，完整 Android 验证通过。
+- 2026-07-06: repo-observed. 全屏回归增加运行时扰动测试，覆盖轻微外扩、偏暗、低对比和确定性小噪声；完整 Android 验证通过。
 
 ## Related Records
 
 - Bugs: unlinked
 - Changes: unlinked
 - Decisions: unlinked
-- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005, TRACE-2026-0006, TRACE-2026-0007
+- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005, TRACE-2026-0006, TRACE-2026-0007, TRACE-2026-0008
 
 ## Git Trace
 
 - Repository: `D:\AIProject\timercounter`
 - Branch: `main`
-- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`, `e007b69`, `9e8a703`
+- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`, `e007b69`, `9e8a703`, `e71b81b`
 - PR / Issue: none
 
 ## Validation Evidence
@@ -70,6 +72,8 @@
 - Result: Passed on 2026-07-06 for commit `e007b69`. ROI helper produced candidates, components TSV, manifest diagnostics TSV, and preview in about 25s; manifest diagnostics showed left slot evidence about `0.673/0.801/0.796/0.785`, right valid ROI evidence `0/0/0/0.791`; RGB fixture check unchanged; `testDebugUnitTest`, `assembleDebug`, and `lintDebug` successful.
 - Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检测全屏奥义点候选.ps1 -ImagePath 'materials\naruto_substitution\奥义点素材\全屏_左边3颗_右边1颗_1920x880.png' -MaxCandidates 20; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
 - Result: Passed on 2026-07-06 for commit `9e8a703`. RGB fixtures unchanged; 1920×880 sample ROI helper produced candidates, components TSV, manifest diagnostics TSV, and preview; manifest diagnostics showed left evidence about `0.592/0.676/0.749/0`, right evidence `0/0/0/0.68`; `testDebugUnitTest`, `assembleDebug`, and `lintDebug` successful.
+- Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
+- Result: Passed on 2026-07-06 for commit `e71b81b`. RGB fixtures unchanged; full-screen tests now include low-power perturbation variants and coverage diversity checks; `testDebugUnitTest` 39 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
 
 ## Open Questions
 
