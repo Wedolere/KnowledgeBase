@@ -36,19 +36,20 @@
 - 2026-07-06: repo-observed. 新增 `全屏素材标注.tsv`，将全屏素材验收从硬编码单测改为素材目录标注驱动；全量 Android 验证通过。
 - 2026-07-06: repo-observed. 新增全屏 PNG 转 RGB 夹具脚本与 ffmpeg 候选帧提取脚本；当前环境未安装 ffmpeg，候选帧提取需安装后运行。
 - 2026-07-06: repo-observed. 新增全屏奥义点 ROI 候选检测脚本，可输出候选 TSV 和预览图，并叠加现有标注辅助人工校验。
+- 2026-07-06: repo-observed. ROI 候选工具新增组件 TSV 诊断；当前样本显示右侧空豆没有形成候选组件，后续需继续优化空豆召回或序列评分。
 
 ## Related Records
 
 - Bugs: unlinked
 - Changes: unlinked
 - Decisions: unlinked
-- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004
+- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005
 
 ## Git Trace
 
 - Repository: `D:\AIProject\timercounter`
 - Branch: `main`
-- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`
+- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`
 - PR / Issue: none
 
 ## Validation Evidence
@@ -61,6 +62,8 @@
 - Result: Passed on 2026-07-06 for commit `09564e6`. RGB fixture check unchanged; `testDebugUnitTest` 37 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
 - Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检测全屏奥义点候选.ps1 -MaxCandidates 12; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
 - Result: Passed on 2026-07-06 for commit `2a121d0`. RGB fixture check unchanged; ROI helper produced 12 candidates plus preview; `testDebugUnitTest` 37 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
+- Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检测全屏奥义点候选.ps1 -MaxCandidates 20; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
+- Result: Passed on 2026-07-06 for commit `a503cc5`. RGB fixture check unchanged; ROI helper produced candidates, components TSV, and preview; `testDebugUnitTest` 37 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
 
 ## Open Questions
 
