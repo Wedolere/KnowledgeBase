@@ -46,19 +46,20 @@
 - 2026-07-07: repo-observed. 全屏回归增加检测结果到下降追踪链路测试，确认真实全屏 `PointObservation` 建立基准后，合成下降连续3帧才触发，合成增加不触发并更新基准；完整 Android 验证通过。
 - 2026-07-07: repo-observed. 新增全屏素材覆盖审计工具；当前自动报告显示已覆盖2个全屏来源、左右视角、4槽和不可读负样本，仍缺6槽全屏、4槽0/2/4点、6槽0..6点和真实下降序列。
 - 2026-07-07: repo-observed. 新增 `全屏序列标注.tsv` 和真实下降序列审计逻辑；当前序列表有效帧为0，审计会继续报告真实 `4槽:4→3`、`4槽:4→2`、`6槽:6→5`、`6槽:6→4` 转场缺口，防止把合成链路测试误当作真实录像验收。
+- 2026-07-07: repo-observed. 新增全屏连续帧序列标注草稿工具，可从录屏抽取连续帧并按同分辨率 ROI 模板生成 `pending` 草稿；现有 0.67 秒本地 MP4 可抽出6帧但未发现真实下降，仍不纳入正式验收。
 
 ## Related Records
 
 - Bugs: unlinked
 - Changes: unlinked
 - Decisions: unlinked
-- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005, TRACE-2026-0006, TRACE-2026-0007, TRACE-2026-0008, TRACE-2026-0009, TRACE-2026-0010, TRACE-2026-0011
+- Git Traces: TRACE-2026-0001, TRACE-2026-0002, TRACE-2026-0003, TRACE-2026-0004, TRACE-2026-0005, TRACE-2026-0006, TRACE-2026-0007, TRACE-2026-0008, TRACE-2026-0009, TRACE-2026-0010, TRACE-2026-0011, TRACE-2026-0012
 
 ## Git Trace
 
 - Repository: `D:\AIProject\timercounter`
 - Branch: `main`
-- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`, `e007b69`, `9e8a703`, `e71b81b`, `638682d`, `acf475e`, `1f27127`
+- Commit: `7cad5fc`, `81b82b6`, `09564e6`, `2a121d0`, `a503cc5`, `e007b69`, `9e8a703`, `e71b81b`, `638682d`, `acf475e`, `1f27127`, `e190457`
 - PR / Issue: none
 
 ## Validation Evidence
@@ -85,6 +86,8 @@
 - Result: Passed on 2026-07-07 for commit `acf475e`. Coverage audit produced report and TSV; reported 4 gaps: 6-slot capacity, 4-slot 0/2/4 counts, 6-slot 0..6 counts, and real decrease sequence; RGB fixtures unchanged; `testDebugUnitTest` 41 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
 - Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检查全屏素材覆盖.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
 - Result: Passed on 2026-07-07 for commit `1f27127`. Coverage audit now reads `全屏序列标注.tsv` and reports sequence status as `有效帧=0，序列=0，转场=无`; remaining gaps are 6-slot capacity, 4-slot 0/2/4 counts, 6-slot 0..6 counts, and real decrease sequence; RGB fixtures unchanged; `testDebugUnitTest` 42 tests, 0 failures, 0 errors; `assembleDebug` and `lintDebug` successful.
+- Command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\检查全屏素材覆盖.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏素材RGB.ps1 -CheckOnly -IncludeSequences; powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\生成全屏序列标注草稿.ps1 -FrameRate 10 -MaxFrames 8 -SequenceId validation_short_clip; $env:JAVA_HOME='D:\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug lintDebug`
+- Result: Passed on 2026-07-07 for commit `e190457`. Coverage audit still reports the same 4 evidence gaps; RGB fixture check with `-IncludeSequences` unchanged; sequence draft tool extracted 6 frames from the local 0.67s MP4 and generated pending left/right four-slot rows; Android unit tests, assemble, and lint successful.
 
 ## Open Questions
 
